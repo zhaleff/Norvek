@@ -1,0 +1,1 @@
+/home/zhaleff/Dev/Apps/norvek/app/build/intermediates/cxx/Debug/1227304p/obj/arm64-v8a

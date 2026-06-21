@@ -1,0 +1,3 @@
+/home/zhaleff/Dev/Apps/norvek/app/.cxx/Debug/1227304p/arm64-v8a/CMakeFiles/norvek_core.dir
+/home/zhaleff/Dev/Apps/norvek/app/.cxx/Debug/1227304p/arm64-v8a/CMakeFiles/edit_cache.dir
+/home/zhaleff/Dev/Apps/norvek/app/.cxx/Debug/1227304p/arm64-v8a/CMakeFiles/rebuild_cache.dir

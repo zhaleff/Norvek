@@ -1,0 +1,6 @@
+# ninja log v5
+25	4435	1775941399415351666	CMakeFiles/norvek_core.dir/src/norvek_jni.cpp.o	97fde5e24fbac024
+2	5415	1775941400348361469	CMakeFiles/norvek_core.dir/src/pdf_sanitizer.cpp.o	8a01fdb4c97c8efe
+9	5653	1775941400671364880	CMakeFiles/norvek_core.dir/src/pdf_entropy.cpp.o	588a79f678feb011
+5	8105	1775941403187391751	CMakeFiles/norvek_core.dir/src/pdf_extractor.cpp.o	b5673e9a51335acc
+20	9641	1775941404728408473	CMakeFiles/norvek_core.dir/src/pdf_rebuilder.cpp.o	e388de59747a91ed

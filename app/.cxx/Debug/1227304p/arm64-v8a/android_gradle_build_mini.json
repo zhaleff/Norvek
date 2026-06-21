@@ -1,0 +1,27 @@
+{
+  "buildFiles": [
+    "/home/zhaleff/Dev/Apps/norvek/core/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/opt/android-sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/zhaleff/Dev/Apps/norvek/app/.cxx/Debug/1227304p/arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/opt/android-sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/zhaleff/Dev/Apps/norvek/app/.cxx/Debug/1227304p/arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "norvek_core::@6890427a1f51a3e7e1df": {
+      "artifactName": "norvek_core",
+      "abi": "arm64-v8a",
+      "output": "/home/zhaleff/Dev/Apps/norvek/app/build/intermediates/cxx/Debug/1227304p/obj/arm64-v8a/libnorvek_core.so",
+      "runtimeFiles": []
+    }
+  }
+}
