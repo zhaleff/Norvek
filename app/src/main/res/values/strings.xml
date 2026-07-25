@@ -1,8 +1,41 @@
-<!-- app/src/main/res/values/strings.xml -->
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Norvek</string>
-    <string name="nav_home">Home</string>
+
+    <!-- Navigation (rail / drawer) -->
+    <string name="nav_library">Library</string>
+    <string name="nav_collections">Collections</string>
     <string name="nav_recent">Recent</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_favorites">Favorites</string>
     <string name="nav_trash">Trash</string>
     <string name="nav_settings">Settings</string>
+
+    <!-- Dock -->
+    <string name="dock_search">Search</string>
+
+    <!-- Top app bar -->
+    <string name="appbar_menu">Open navigation menu</string>
+    <string name="appbar_search">Search documents</string>
+    <string name="appbar_view_toggle">Change view</string>
+    <string name="appbar_theme_light">Switch to light theme</string>
+    <string name="appbar_theme_dark">Switch to dark theme</string>
+    <string name="appbar_more">More options</string>
+    <string name="appbar_about">About</string>
+    <string name="appbar_help">Help</string>
+
+    <!-- FAB -->
+    <string name="fab_open_document">Open Document</string>
+    <string name="fab_open_pdf">Open PDF</string>
+    <string name="fab_open_epub">Open EPUB</string>
+    <string name="fab_open_docx">Open DOCX</string>
+    <string name="fab_open_txt">Open TXT</string>
+    <string name="fab_scan">Scan Document</string>
+
+    <!-- Reading area -->
+    <string name="reading_loading">Loading document…</string>
+    <string name="reading_page_label">Page</string>
+    <string name="reading_zoom_label">Zoom</string>
+    <string name="reading_prev_page">Previous page</string>
+    <string name="reading_next_page">Next page</string>
 </resources>
