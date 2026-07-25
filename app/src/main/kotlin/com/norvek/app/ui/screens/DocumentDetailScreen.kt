@@ -2,6 +2,7 @@ package com.norvek.app.ui.screens
 
 import android.content.Intent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +32,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -43,9 +43,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.norvek.app.designsystem.AgColors
-import com.norvek.app.designsystem.Radius
 import com.norvek.app.designsystem.ShadowTokens
 import com.norvek.app.designsystem.Spacing
+
+private val BannerShape = RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp, bottomEnd = 28.dp, bottomStart = 28.dp)
+private val ButtonTopShape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomEnd = 24.dp, bottomStart = 24.dp)
+private val ButtonBottomShape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomEnd = 24.dp, bottomStart = 24.dp)
 
 @Composable
 fun DocumentDetailScreen(
@@ -61,19 +64,24 @@ fun DocumentDetailScreen(
             .fillMaxSize()
             .background(AgColors.White),
     ) {
-        Row(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .height(56.dp)
                 .padding(horizontal = Spacing.x4),
-            verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(Radius.pill))
-                    .background(AgColors.Gray100)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(AgColors.White)
+                    .shadow(
+                        elevation = ShadowTokens.LEVEL_1_Y.dp,
+                        shape = RoundedCornerShape(14.dp),
+                        ambientColor = AgColors.Black.copy(alpha = ShadowTokens.LEVEL_1_ALPHA),
+                        spotColor = AgColors.Black.copy(alpha = ShadowTokens.LEVEL_1_ALPHA),
+                    )
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -90,38 +98,43 @@ fun DocumentDetailScreen(
             }
         }
 
-        Column(
+        Box(
             modifier = Modifier
-                .weight(1f)
                 .fillMaxWidth()
-                .padding(horizontal = Spacing.x6),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .height(200.dp)
+                .clip(BannerShape)
+                .background(AgColors.Gray100),
+            contentAlignment = Alignment.Center,
         ) {
-            Spacer(Modifier.height(Spacing.x8))
-
             Box(
                 modifier = Modifier
-                    .size(120.dp)
+                    .size(80.dp)
                     .shadow(
                         elevation = ShadowTokens.LEVEL_1_Y.dp,
-                        shape = RoundedCornerShape(Radius.card),
+                        shape = RoundedCornerShape(20.dp),
                         ambientColor = AgColors.Black.copy(alpha = ShadowTokens.LEVEL_1_ALPHA),
                         spotColor = AgColors.Black.copy(alpha = ShadowTokens.LEVEL_1_ALPHA),
                     )
-                    .clip(RoundedCornerShape(Radius.card))
-                    .background(AgColors.Gray100),
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(AgColors.White),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = Icons.Filled.PictureAsPdf,
                     contentDescription = null,
-                    modifier = Modifier.size(48.dp),
+                    modifier = Modifier.size(36.dp),
                     tint = AgColors.Gray300,
                 )
             }
+        }
 
-            Spacer(Modifier.height(Spacing.x6))
-
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.x6)
+                .padding(top = Spacing.x6),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             Text(
                 text = document.title,
                 style = MaterialTheme.typography.headlineMedium,
@@ -147,7 +160,19 @@ fun DocumentDetailScreen(
                 Row(
                     modifier = Modifier
                         .height(48.dp)
-                        .clip(RoundedCornerShape(Radius.pill))
+                        .shadow(
+                            elevation = if (document.isFavorite) ShadowTokens.LEVEL_1_Y.dp else 0.dp,
+                            shape = RoundedCornerShape(14.dp),
+                            ambientColor = if (document.isFavorite) AgColors.Black.copy(alpha = ShadowTokens.LEVEL_1_ALPHA) else AgColors.Black.copy(alpha = 0f),
+                            spotColor = if (document.isFavorite) AgColors.Black.copy(alpha = ShadowTokens.LEVEL_1_ALPHA) else AgColors.Black.copy(alpha = 0f),
+                        )
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(if (document.isFavorite) AgColors.Black else AgColors.White)
+                        .border(
+                            width = if (document.isFavorite) 0.dp else 1.dp,
+                            color = AgColors.Border,
+                            shape = RoundedCornerShape(14.dp),
+                        )
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
@@ -160,20 +185,25 @@ fun DocumentDetailScreen(
                     Icon(
                         imageVector = if (document.isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                         contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                        tint = if (document.isFavorite) AgColors.Black else AgColors.Gray500,
+                        modifier = Modifier.size(18.dp),
+                        tint = if (document.isFavorite) AgColors.White else AgColors.Gray500,
                     )
                     Text(
                         text = if (document.isFavorite) "Saved" else "Save",
                         style = MaterialTheme.typography.labelLarge,
-                        color = if (document.isFavorite) AgColors.Black else AgColors.Gray500,
+                        color = if (document.isFavorite) AgColors.White else AgColors.Gray500,
                     )
                 }
 
                 Row(
                     modifier = Modifier
                         .height(48.dp)
-                        .clip(RoundedCornerShape(Radius.pill))
+                        .clip(RoundedCornerShape(14.dp))
+                        .border(
+                            width = 1.dp,
+                            color = AgColors.Border,
+                            shape = RoundedCornerShape(14.dp),
+                        )
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
@@ -186,7 +216,7 @@ fun DocumentDetailScreen(
                     Icon(
                         imageVector = Icons.Filled.DeleteOutline,
                         contentDescription = null,
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(18.dp),
                         tint = AgColors.Gray400,
                     )
                     Text(
@@ -198,12 +228,15 @@ fun DocumentDetailScreen(
             }
         }
 
+        Spacer(Modifier.weight(1f))
+
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.navigationBars)
                 .padding(horizontal = Spacing.x6)
-                .padding(bottom = Spacing.x4),
+                .padding(bottom = Spacing.x5),
+            verticalArrangement = Arrangement.spacedBy(Spacing.x3),
         ) {
             Button(
                 onClick = {
@@ -216,47 +249,63 @@ fun DocumentDetailScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
-                shape = RoundedCornerShape(Radius.pill),
+                shape = ButtonTopShape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = AgColors.Black,
                     contentColor = AgColors.White,
                 ),
             ) {
+                Icon(
+                    imageVector = Icons.Filled.PictureAsPdf,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(Spacing.x2))
                 Text(
                     text = "Open document",
                     style = MaterialTheme.typography.labelLarge,
                 )
             }
 
-            Spacer(Modifier.height(Spacing.x3))
-
-            OutlinedButton(
-                onClick = {
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "application/pdf"
-                        putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(document.uri))
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    }
-                    context.startActivity(Intent.createChooser(intent, "Share PDF"))
-                },
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp),
-                shape = RoundedCornerShape(Radius.pill),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = AgColors.Black,
-                ),
+                    .height(56.dp)
+                    .clip(ButtonBottomShape)
+                    .border(
+                        width = 1.dp,
+                        color = AgColors.Border,
+                        shape = ButtonBottomShape,
+                    )
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                    ) {
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "application/pdf"
+                            putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(document.uri))
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        context.startActivity(Intent.createChooser(intent, "Share PDF"))
+                    },
+                contentAlignment = Alignment.Center,
             ) {
-                Icon(
-                    imageVector = Icons.Filled.Share,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(Spacing.x2))
-                Text(
-                    text = "Share",
-                    style = MaterialTheme.typography.labelLarge,
-                )
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.x2),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Share,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                        tint = AgColors.Black,
+                    )
+                    Text(
+                        text = "Share",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = AgColors.Black,
+                    )
+                }
             }
         }
     }
