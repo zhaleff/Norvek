@@ -6,11 +6,11 @@ plugins {
 
 
 android {
-    namespace = "com.norvek.dev"
+    namespace = "com.norvek.app"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.norvek.dev"
+        applicationId = "com.norvek.app"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
