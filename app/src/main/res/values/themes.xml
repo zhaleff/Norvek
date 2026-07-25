@@ -1,6 +1,13 @@
-<!-- app/src/main/res/values/themes.xml -->
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        Base theme for a Compose‑first Material 3 app.
+        NoActionBar is required because Compose provides its own TopAppBar.
+        System‑bar backgrounds are handled by enableEdgeToEdge() at runtime.
+    -->
     <style name="Theme.Norvek" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 </resources>
